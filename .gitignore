@@ -1,0 +1,4 @@
+# Agent skills and local project context
+.agent/
+.agents/
+context/

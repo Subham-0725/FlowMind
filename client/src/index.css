@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-zinc-950 text-zinc-100;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Landing-page-scoped typography system (Manrope + Geist Mono) */
+.landing-typography {
+  --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --text-primary: #FAFAFA;
+  --text-important: #E4E4E7;
+  --text-body: #B4B4BC;
+  --text-tech: #91919C;
+  --text-muted: #71717A;
+  font-family: var(--font-sans);
+}
+
+@keyframes hero-border-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.hero-border-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(220%, 1400px);
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(129, 140, 248, 0.45) 330deg,
+    rgba(199, 210, 254, 0.28) 345deg,
+    transparent 360deg
+  );
+  animation: hero-border-spin 9s linear infinite;
+}
+
+.hero-spotlight-fill,
+.hero-spotlight-border {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-spotlight-fill {
+    opacity: var(--spotlight-opacity, 0);
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight-fill-color, rgba(99, 102, 241, 0.14)),
+      transparent 68%
+    );
+  }
+
+  .hero-spotlight-border {
+    opacity: var(--spotlight-opacity, 0);
+    padding: 1px;
+    background: radial-gradient(
+      190px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight-border-color, rgba(129, 140, 248, 0.48)),
+      transparent 65%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+  }
+}
+
+@keyframes nav-cta-shimmer {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.nav-cta-shimmer-ring {
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.nav-cta-shimmer-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 295deg,
+    rgba(196, 181, 253, 0.78) 334deg,
+    rgba(255, 255, 255, 0.45) 348deg,
+    transparent 360deg
+  );
+  animation: nav-cta-shimmer 5.5s linear infinite;
+}
+
+@keyframes hero-shiny-text {
+  0%, 15% {
+    background-position: 100% 0;
+  }
+  55%, 100% {
+    background-position: -100% 0;
+  }
+}
+
+.hero-shiny-text {
+  background-image: linear-gradient(
+    110deg,
+    #d4d4d8 0%,
+    #d4d4d8 38%,
+    #c4b5fd 50%,
+    #d4d4d8 62%,
+    #d4d4d8 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-shiny-text 6.5s ease-in-out infinite;
+}
+
+/* Keep Chrome autofill inputs dark inside Clerk auth pages */
+.flowmind-auth input:-webkit-autofill,
+.flowmind-auth input:-webkit-autofill:hover,
+.flowmind-auth input:-webkit-autofill:focus,
+.flowmind-auth input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0d0d11 inset !important;
+  -webkit-text-fill-color: #fafafa !important;
+  caret-color: #fafafa !important;
+  border-color: #36363f !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-border-beam {
+    animation: none;
+    opacity: 0;
+  }
+
+  .nav-cta-shimmer-beam {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-shiny-text {
+    animation: none;
+    background-image: none;
+    color: #d4d4d8;
+  }
+}
