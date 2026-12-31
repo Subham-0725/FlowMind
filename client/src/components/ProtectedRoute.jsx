@@ -1,35 +1,66 @@
 import { useAuth } from '@clerk/react'
 import { Navigate } from 'react-router-dom'
-import { Loader2, Workflow } from 'lucide-react'
+import { useAppUser } from '../hooks/useAppUser.js'
+import { useTheme } from '../hooks/useTheme.js'
+import AppLoadingState from './app-states/AppLoadingState.jsx'
+import AppErrorState from './app-states/AppErrorState.jsx'
+import AccountRestrictedState from './app-states/AccountRestrictedState.jsx'
+import {
+  ROUTE_DECISION,
+  resolveProtectedRouteDecision,
+} from './app-states/protectedRouteDecision.js'
 
+/**
+ * Application-user-aware route guard.
+ * Evaluates BOTH Clerk authentication and FlowMind's MongoDB-backed user state
+ * (provided by AppUserProvider). Always fails closed for unexpected states.
+ *
+ * NOTE: Frontend route protection is a UX safeguard only — backend authorization
+ * remains the authoritative enforcement layer.
+ */
 export default function ProtectedRoute({ children }) {
   const { isLoaded, isSignedIn } = useAuth()
+  const { user, status, isLoading, error, refreshUser } = useAppUser()
+  const { resolvedTheme } = useTheme()
 
-  if (!isLoaded) {
+  const decision = resolveProtectedRouteDecision({
+    isLoaded,
+    isSignedIn,
+    appUserStatus: status,
+    appUser: user,
+  })
+
+  if (decision === ROUTE_DECISION.LOADING) {
     return (
-      <div className="landing-typography flex min-h-screen flex-col items-center justify-center bg-[#09090B] px-4 text-[#FAFAFA]">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-indigo-400/30 bg-indigo-500/15 text-indigo-300">
-            <Workflow className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="font-display text-base font-bold tracking-[-0.025em]">
-            FlowMind
-          </span>
-        </div>
-        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#91919C]">
-          <Loader2
-            className="h-3.5 w-3.5 animate-spin text-indigo-400"
-            aria-hidden="true"
-          />
-          <span>Loading workspace...</span>
-        </div>
+      <div data-workspace-theme={resolvedTheme}>
+        <AppLoadingState />
       </div>
     )
   }
 
-  if (!isSignedIn) {
+  if (decision === ROUTE_DECISION.REDIRECT_SIGN_IN) {
     return <Navigate to="/sign-in" replace />
   }
 
-  return children
+  if (decision === ROUTE_DECISION.RESTRICTED) {
+    return (
+      <div data-workspace-theme={resolvedTheme}>
+        <AccountRestrictedState error={error} />
+      </div>
+    )
+  }
+
+  if (decision === ROUTE_DECISION.RENDER) {
+    return <div data-workspace-theme={resolvedTheme}>{children}</div>
+  }
+
+  return (
+    <div data-workspace-theme={resolvedTheme}>
+      <AppErrorState
+        error={error}
+        onRetry={refreshUser}
+        isRetrying={isLoading}
+      />
+    </div>
+  )
 }

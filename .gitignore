@@ -1,4 +1,15 @@
-# Agent skills and local project context
-.agent/
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+
+# AI agent and context files
 .agents/
 context/

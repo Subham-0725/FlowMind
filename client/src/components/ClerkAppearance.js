@@ -217,3 +217,53 @@ export const flowMindClerkAppearance = {
     },
   },
 }
+
+// Light appearance for authenticated workspace UserButton portal (Phase 3F.7C.2)
+export const flowMindClerkLightAppearance = {
+  variables: {
+    colorPrimary: '#4F46E5',
+    colorPrimaryForeground: '#FFFFFF',
+    colorBackground: '#FFFFFF',
+    colorMuted: '#F1F3F7',
+    colorForeground: '#18181B',
+    colorMutedForeground: '#52525B',
+    colorNeutral: '#18181B',
+    colorBorder: '#E2E5EB',
+    colorInput: '#F8F9FC',
+    colorInputForeground: '#18181B',
+    colorRing: 'rgba(79, 70, 229, 0.35)',
+    colorDanger: '#DC2626',
+    colorSuccess: '#15803D',
+    colorShadow: 'rgba(24, 24, 27, 0.12)',
+    borderRadius: '0.625rem',
+    fontFamily:
+      '"Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif',
+  },
+  elements: {
+    userButtonPopoverCard: {
+      backgroundColor: '#FFFFFF',
+      border: '1px solid #E2E5EB',
+      color: '#18181B',
+      boxShadow: '0 16px 40px -12px rgba(24, 24, 27, 0.14)',
+    },
+    userButtonPopoverActionButton: {
+      color: '#18181B',
+    },
+    userButtonPopoverActionButtonText: {
+      color: '#18181B',
+    },
+    userButtonPopoverFooter: {
+      borderTop: '1px solid #E2E5EB',
+    },
+  },
+}
+
+/**
+ * Returns the workspace-scoped Clerk UserButton appearance matching the
+ * resolved theme (`"light" | "dark"`). Does not affect public auth pages.
+ */
+export function getWorkspaceClerkAppearance(resolvedTheme) {
+  return resolvedTheme === 'light'
+    ? flowMindClerkLightAppearance
+    : flowMindClerkAppearance
+}
